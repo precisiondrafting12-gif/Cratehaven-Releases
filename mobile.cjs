@@ -31,7 +31,7 @@ function mobileRuntime(installation){
    if(!res.ok)return;
    const v=await res.json();
    if(!Number.isSafeInteger(v.build)||v.build<=installation.build||!idle())return;
-   const url=new URL('index.html',location.href);
+   const url=new URL('play.html',location.href);
    url.searchParams.set('build',String(v.build));
    if(location.href===url.href)return;
    persist();
@@ -68,7 +68,8 @@ if(require.main===module){
  const result=render(fs.readFileSync('Cratehaven.ch'));
  new (require('node:vm').Script)(result.html.slice(result.html.lastIndexOf("(async()=>{\n'use strict';"),result.html.lastIndexOf('</script>')));
  fs.mkdirSync('site',{recursive:true});
- fs.writeFileSync('site/index.html',result.html);
+ fs.cpSync('watch','site',{recursive:true});
+ fs.writeFileSync('site/play.html',result.html);
  fs.writeFileSync('site/version.json',JSON.stringify(result.manifest));
  console.log('Generated touch edition',result.manifest);
 }
